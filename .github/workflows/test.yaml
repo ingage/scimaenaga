@@ -85,6 +85,15 @@ jobs:
           # rails 7.2 requires ruby >= 3.1
           - rails: 7.2
             ruby: '3.0'
+          # rails 7.0 以前は ruby 3.4 に対応していない (bigdecimal などが標準の gem から外れ、起動しない)
+          - rails: 6.1.4.1
+            ruby: '3.4'
+          - rails: 6.1.7.2
+            ruby: '3.4'
+          - rails: 6.1.7.3
+            ruby: '3.4'
+          - rails: 7.0.4.3
+            ruby: '3.4'
 
     env:
       RAILS_ENV: test
