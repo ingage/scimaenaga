@@ -3,3 +3,6 @@ source 'https://rubygems.org'
 gemspec path: '../..'
 
 gem "rails", "6.1.4.1"
+
+# Rails 6.1 / 7.0 の sqlite3 アダプタは sqlite3 ~> 1.4 を要求する
+gem 'sqlite3', '~> 1.4'
