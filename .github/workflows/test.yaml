@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
       - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1
         with:
-          ruby-version: 3.0.2
+          ruby-version: '3.4'
       - uses: reviewdog/action-rubocop@3ed4a947f3051b184d27eac7ac903d3fe68563ed # v2
 
   brakeman:
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
       - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1
         with:
-          ruby-version: 3.0.2
+          ruby-version: '3.4'
       - uses: reviewdog/action-brakeman@0fee43fec04facd0f7fb907e2e70ce622a3b7ddb # v2
         with:
           brakeman_flags: --except CheckEOLRails
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
       - uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1
         with:
-          ruby-version: 3.0.2
+          ruby-version: '3.4'
       - uses: reviewdog/action-misspell@c846b6b0996029d2d39540c8ffebebbd957072db # v1
         with:
           locale: "US"
@@ -41,21 +41,17 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
         ruby:
-          ## test against ruby versions from the last two release cycles
+          ## 系列だけを書き、パッチ版は setup-ruby に最新を選ばせる。
+          ## ubuntu-latest (26.04) には各系列の最新パッチ版しか無く、パッチ版を固定すると入れられない。
           ##
           ## cf https://endoflife.date/ruby
-          # 2021-04-05 releases
-          - 3.0.1
-          # 2021-07-07 releases
-          - 3.0.2
-          # 2023-02-08 release
-          - 3.2.1
-          # 2023-03-30 release
-          - 3.2.2
-          # 2024-07-09 release
-          - 3.3.4
+          - '3.0'
+          - '3.2'
+          - '3.3'
+          - '3.4'
         rails:
           ## test against last two releases from supported rails versions
           ## when updating, be sure to add the matching version Gemfile to
@@ -63,10 +59,8 @@ jobs:
           ##
           ## cf https://endoflife.date/rails
           # 2021-05-06 releases
-          - 6.0.3.7
           - 6.1.3.2
           # 2021-08-20 releases
-          - 6.0.4.1
           - 6.1.4.1
           # 2023-01-24 releases
           - 6.1.7.2
@@ -76,36 +70,21 @@ jobs:
           - 7.0.4.3
           # 2023-10-05 releases
           - 7.1
+          # 2024-08-09 releases
+          - 7.2
         exclude:
           ## be careful with which versions of ruby does rails support
           ## cf https://www.fastruby.io/blog/ruby/rails/versions/compatibility-table.html
-          # rails 6.0 requires ruby < 3
-          - rails: 6.0.3.7
-            ruby: 3.0.1
-          - rails: 6.0.3.7
-            ruby: 3.0.2
-          - rails: 6.0.4.1
-            ruby: 3.0.1
-          - rails: 6.0.4.1
-            ruby: 3.0.2
-          - rails: 6.0.3.7
-            ruby: 3.2.1
-          - rails: 6.0.4.1
-            ruby: 3.2.1
+          ## (rails 6.0 は ruby 3 で動かないので、組み合わせから外した)
           - rails: 6.1.3.2
-            ruby: 3.2.1
-          - rails: 6.0.3.7
-            ruby: 3.2.2
-          - rails: 6.0.4.1
-            ruby: 3.2.2
+            ruby: '3.2'
           - rails: 6.1.3.2
-            ruby: 3.2.2
-          - rails: 6.0.3.7
-            ruby: 3.3.4
-          - rails: 6.0.4.1
-            ruby: 3.3.4
+            ruby: '3.3'
           - rails: 6.1.3.2
-            ruby: 3.3.4
+            ruby: '3.4'
+          # rails 7.2 requires ruby >= 3.1
+          - rails: 7.2
+            ruby: '3.0'
 
     env:
       RAILS_ENV: test
